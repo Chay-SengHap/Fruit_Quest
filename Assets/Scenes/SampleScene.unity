@@ -282,7 +282,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.74, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -531,8 +531,8 @@ Transform:
   m_GameObject: {fileID: 804140494}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.79, y: -2.57, z: 0}
-  m_LocalScale: {x: 10.1396, y: 1, z: 1}
+  m_LocalPosition: {x: -0.003, y: -4.49, z: 0}
+  m_LocalScale: {x: 17.766972, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -579,6 +579,7 @@ MonoBehaviour:
     m_Bits: 8
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
+  amountOfJump: 1
 --- !u!50 &1336058811
 Rigidbody2D:
   serializedVersion: 5

@@ -1,4 +1,6 @@
 using System;
+using System.Runtime.Serialization;
+using NUnit.Framework;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -6,7 +8,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-   
+
     // [SerializeField] is an attribute that makes a private variable show up and be editable in the Unity Inspector
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -23,6 +25,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float fallMultiplier = 2.5f;
     [SerializeField] private float lowJumpMultiplier = 2f;
 
+    [SerializeField] private int amountOfJump = 1;
+    private int remainingJump;
+
     private PlayerControls playerControls;
     private Vector2 movement;
 
@@ -35,11 +40,11 @@ public class PlayerController : MonoBehaviour
 
     private SpriteRenderer spriteRenderer;
 
-    
+
     // Awake() is the very first method Unity runs when a GameObject loads—before OnEnable() and before Start().
     private void Awake()
     {
-        playerControls = new PlayerControls();  
+        playerControls = new PlayerControls();
         rigidbody = GetComponent<Rigidbody2D>();
         playerControls.Movement.Jump.performed += onJump;
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -61,8 +66,8 @@ public class PlayerController : MonoBehaviour
         playerControls.Disable();
     }
 
-//   Update() runs automatically on every single frame while your game is running (usually 60+   
-//   times per second).
+    //   Update() runs automatically on every single frame while your game is running (usually 60+   
+    //   times per second).
     private void Update()
     {
         PlayerInput();
@@ -70,6 +75,7 @@ public class PlayerController : MonoBehaviour
         HandleVariableJump();
         UpdateAnimation();
         FlipSprite();
+        ResetJump();
 
     }
 
@@ -81,12 +87,12 @@ public class PlayerController : MonoBehaviour
     }
 
     private void Move()
-    {   
+    {
         // basic movement
         // in order to recieve a new position = current position + (Direction * movementSpeed * TimeChange)
         // rigidbody.MovePosition(rigidbody.position + (movement * moveSpeed * Time.fixedDeltaTime));
 
-        rigidbody.linearVelocity = new Vector2(movement.x * moveSpeed , rigidbody.linearVelocity.y);
+        rigidbody.linearVelocity = new Vector2(movement.x * moveSpeed, rigidbody.linearVelocity.y);
 
 
 
@@ -112,12 +118,32 @@ public class PlayerController : MonoBehaviour
         // You are telling Unity's physics engine: "Keep this object moving in this direction at this  
         // speed," and Unity automatically handles collisions and sliding against walls.
 
-        // check the player is they on the ground or no in order to jump
+
+
+        if (remainingJump > 0)
+        {
+
+            if (!isGrounded)
+            {
+                playerAnimator.SetTrigger("doubleJump");
+            }
+
+
+            rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, jumpForce);
+            remainingJump -= 1;
+
+        }
+    }
+
+
+    private void ResetJump()
+    {
         if (isGrounded)
         {
-            rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x , jumpForce);
-            
+            remainingJump = amountOfJump;
         }
+
+
     }
 
 
@@ -132,11 +158,11 @@ public class PlayerController : MonoBehaviour
 
 
     private void CheckIsGrounded()
-    {   
+    {
 
-    // Draws an invisible circle at the player's feet (groundCheck.position) with size (groundCheckRadius).                                                                      
-    // Returns true if that circle touches any collider on the groundLayer, otherwise false.
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position , groundCheckRadius , groundLayer);
+        // Draws an invisible circle at the player's feet (groundCheck.position) with size (groundCheckRadius).                                                                      
+        // Returns true if that circle touches any collider on the groundLayer, otherwise false.
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
     }
 
@@ -144,8 +170,8 @@ public class PlayerController : MonoBehaviour
 
     private void HandleBetterFall()
     {
-        
-        if(rigidbody.linearVelocity.y  < 0)
+
+        if (rigidbody.linearVelocity.y < 0)
         {
             // Vector2.up is just shorthand for new Vector2(0,  1) (X = 0, Y = 1).
             rigidbody.linearVelocity += Vector2.up * Physics2D.gravity.y * fallMultiplier * Time.fixedDeltaTime;
@@ -155,7 +181,7 @@ public class PlayerController : MonoBehaviour
 
     private void HandleVariableJump()
     {
-        
+
         bool releaseJumpEarly = rigidbody.linearVelocity.y > 0 && !playerControls.Movement.Jump.IsPressed();
 
         if (releaseJumpEarly)
@@ -169,20 +195,20 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateAnimation()
     {
-        
-        playerAnimator.SetFloat("moveX" , movement.x);
-        playerAnimator.SetBool("isGround" , isGrounded);
+
+        playerAnimator.SetFloat("moveX", movement.x);
+        playerAnimator.SetBool("isGround", isGrounded);
     }
 
 
     private void FlipSprite()
     {
-        
-        if(movement.x < 0)
+
+        if (movement.x < 0)
         {
             spriteRenderer.flipX = true;
         }
-        else if(movement.x > 0)
+        else if (movement.x > 0)
         {
             spriteRenderer.flipX = false;
         }
@@ -194,12 +220,12 @@ public class PlayerController : MonoBehaviour
 // Awake , OnEnable , OnDisable
 
 // Think of your script like a TV:                                                             
-                                                                                              
+
 //   • Awake() = Buying the TV and plugging it in (happens once).                                
 //   • OnEnable() = Pressing the Power ON button (turn on controls/listeners).                   
 //   • OnDisable() = Pressing the Power OFF button (turn off controls/listeners so it doesn't    
 //   waste power or react while turned off).                                                     
-                                                                                              
+
 //   So whenever your player is hidden/paused/dead, OnDisable() turns off playerControls so      
 //   button presses don't do anything. When the player comes back, OnEnable() turns              
 //   playerControls back on.
