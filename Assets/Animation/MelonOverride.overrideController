@@ -7,5 +7,7 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MelonOverride
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: 7e219ad8a1107c14ab50ad57683028ed, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 327b504034ca92e4ab2b580e2067dfd2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a86a43b2dafbcba4ca6da7255312033d, type: 2}
