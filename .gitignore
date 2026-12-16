@@ -112,3 +112,10 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Rider project metadata
+.idea/
+
+# Local Unity CLI agent skill installations
+/.agents/skills/unity-cli/
+/.claude/skills/unity-cli/
