@@ -31,6 +31,42 @@ public class PlayerController : MonoBehaviour
     private PlayerControls playerControls;
     private Vector2 movement;
 
+    // is Hit or Not animetion
+    [Header("Hit / Knockback")]
+    [SerializeField] private float knockbackForceX = 10f;
+    [SerializeField] private float knockbackForceY = 9f;
+    [SerializeField] private float knockbackDuration = 0.3f;
+    [SerializeField] private float invincibleDuration = 0.6f;
+
+    private bool isKnockedBack;
+    private bool isInvincible;
+
+
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip collectSound;
+    private AudioSource audioSource;
+
+
+
+    [Header("Wall Jump")]
+    [SerializeField] private Transform leftWallCheck;
+    [SerializeField] private Transform rightWallCheck;
+    [SerializeField] private float wallCheckRadius = 0.2f;
+    [SerializeField] private float wallSlideSpeed = 2f;
+    [SerializeField] private float wallJumpForceX = 8f;
+    [SerializeField] private float wallJumpForceY = 11f;
+    [SerializeField] private float wallJumpTime = 0.2f;
+
+    private bool touchingLeftWall;
+    private bool touchingRightWall;
+    private bool isWallSliding;
+    private float wallJumpTimer;
+
+
+
     // rigidbody 2d
     private Rigidbody2D rigidbody;
 
@@ -41,6 +77,10 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
 
 
+
+
+
+
     // Awake() is the very first method Unity runs when a GameObject loads—before OnEnable() and before Start().
     private void Awake()
     {
@@ -49,6 +89,7 @@ public class PlayerController : MonoBehaviour
         playerControls.Movement.Jump.performed += onJump;
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerAnimator = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
 
 
     }
@@ -72,6 +113,7 @@ public class PlayerController : MonoBehaviour
     {
         PlayerInput();
         CheckIsGrounded();
+        CheckWall();
         HandleVariableJump();
         UpdateAnimation();
         FlipSprite();
@@ -84,6 +126,10 @@ public class PlayerController : MonoBehaviour
     {
         Move();
         HandleBetterFall();
+        if (isWallSliding && rigidbody.linearVelocity.y < -wallSlideSpeed)
+    {
+        rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, -wallSlideSpeed);
+    }
     }
 
     private void Move()
@@ -92,6 +138,11 @@ public class PlayerController : MonoBehaviour
         // in order to recieve a new position = current position + (Direction * movementSpeed * TimeChange)
         // rigidbody.MovePosition(rigidbody.position + (movement * moveSpeed * Time.fixedDeltaTime));
 
+        if (isKnockedBack || wallJumpTimer > 0)
+        {
+            return;
+        }
+
         rigidbody.linearVelocity = new Vector2(movement.x * moveSpeed, rigidbody.linearVelocity.y);
 
 
@@ -99,7 +150,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
+    
 
 
 
@@ -119,20 +170,47 @@ public class PlayerController : MonoBehaviour
         // speed," and Unity automatically handles collisions and sliding against walls.
 
 
+        if (isKnockedBack) return;
 
-        if (remainingJump > 0)
-        {
-
-            if (!isGrounded)
+            // Wall jump first!
+            if (isWallSliding)
             {
-                playerAnimator.SetTrigger("doubleJump");
+                if (touchingRightWall)
+                {
+                    rigidbody.linearVelocity = new Vector2(-wallJumpForceX, wallJumpForceY);
+                }
+                else if (touchingLeftWall)
+                {
+                    rigidbody.linearVelocity = new Vector2(wallJumpForceX, wallJumpForceY);
+                }
+
+                wallJumpTimer = wallJumpTime;
+                isWallSliding = false;
+                remainingJump = amountOfJump;
+
+                if (jumpSound != null && audioSource != null)
+                {
+                    audioSource.PlayOneShot(jumpSound);
+                }
+                return;
             }
 
+            // Normal jump & double jump
+            if (remainingJump > 0)
+            {
+                if (!isGrounded)
+                {
+                    playerAnimator.SetTrigger("doubleJump");
+                }
 
-            rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, jumpForce);
-            remainingJump -= 1;
+                if (jumpSound != null && audioSource != null)
+                {
+                    audioSource.PlayOneShot(jumpSound);
+                }
 
-        }
+                rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, jumpForce);
+                remainingJump -= 1;
+            }
     }
 
 
@@ -167,6 +245,32 @@ public class PlayerController : MonoBehaviour
     }
 
 
+    private void CheckWall()
+{
+   
+
+    if (wallJumpTimer > 0)
+    {
+        wallJumpTimer -= Time.deltaTime;
+    }
+
+    if (leftWallCheck == null || rightWallCheck == null)
+    {
+        touchingLeftWall = false;
+        touchingRightWall = false;
+        isWallSliding = false;
+        return;
+    }
+
+    touchingLeftWall = Physics2D.OverlapCircle(leftWallCheck.position, wallCheckRadius, groundLayer);
+    touchingRightWall = Physics2D.OverlapCircle(rightWallCheck.position, wallCheckRadius, groundLayer);
+
+    bool touchingAnyWall = touchingLeftWall || touchingRightWall;
+    isWallSliding = !isGrounded && touchingAnyWall && rigidbody.linearVelocity.y < 0;
+
+}
+
+
 
     private void HandleBetterFall()
     {
@@ -198,6 +302,8 @@ public class PlayerController : MonoBehaviour
 
         playerAnimator.SetFloat("moveX", movement.x);
         playerAnimator.SetBool("isGround", isGrounded);
+        playerAnimator.SetFloat("velocityY", rigidbody.linearVelocity.y);
+        playerAnimator.SetBool("isWallSliding", isWallSliding);
     }
 
 
@@ -214,6 +320,60 @@ public class PlayerController : MonoBehaviour
         }
 
     }
+
+    public void TakeHit(Vector2 trapPosition)
+    {
+        if (isInvincible) return;
+
+        StartCoroutine(KnockbackRoutine(trapPosition));
+    }
+
+    public void PlayCollectSound()
+    {
+        if (collectSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(collectSound);
+        }
+    }
+
+    private System.Collections.IEnumerator KnockbackRoutine(Vector2 trapPosition)
+    {
+        isKnockedBack = true;
+        isInvincible = true;
+
+
+        if (hitSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(hitSound);
+        }
+
+        // Push away from the trap (if dead-center above it, push opposite to facing direction)
+        float diffX = transform.position.x - trapPosition.x;
+        float dirX = Mathf.Abs(diffX) < 0.05f
+            ? (spriteRenderer.flipX ? 1f : -1f)
+            : Mathf.Sign(diffX);
+
+        // Setting linearVelocity directly ensures consistent push even while falling fast
+        rigidbody.linearVelocity = new Vector2(dirX * knockbackForceX, knockbackForceY);
+        playerAnimator.SetTrigger("hit");
+
+        yield return new WaitForSeconds(knockbackDuration);
+        isKnockedBack = false;
+
+        // Remaining invincibility time so staying near spikes doesn't spam-hit you
+        float remaining = Mathf.Max(0f, invincibleDuration - knockbackDuration);
+        if (remaining > 0f)
+        {
+            yield return new WaitForSeconds(remaining);
+        }
+
+        isInvincible = false;
+    }
+
+
+
+
+
 }
 
 
