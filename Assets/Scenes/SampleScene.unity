@@ -1154,6 +1154,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement.GameManager
   damageCooldown: 1
+  nextSceneName: 
+  menuSceneName: MainMenu
 --- !u!4 &1190449039
 Transform:
   m_ObjectHideFlags: 0
@@ -19326,11 +19328,11 @@ PrefabInstance:
       objectReference: {fileID: 33773309}
     - target: {fileID: 3510214704032339031, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.279214
+      value: -11.78946
       objectReference: {fileID: 0}
     - target: {fileID: 3510214704032339031, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.0297399
+      value: -3.03063
       objectReference: {fileID: 0}
     - target: {fileID: 7788322716349360420, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}
       propertyPath: m_LocalPosition.x
