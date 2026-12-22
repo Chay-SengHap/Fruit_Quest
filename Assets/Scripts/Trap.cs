@@ -2,20 +2,11 @@ using UnityEngine;
 
 public class Trap : MonoBehaviour
 {
-    
-    [SerializeField] private Transform playerSpawnPoint;    
-
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerStay2D(Collider2D collision)
     {
-
-        if (collision.GetComponent<PlayerController>())
+        if (collision.TryGetComponent(out PlayerController player))
         {
-            collision.gameObject.transform.position = playerSpawnPoint.position;
+            player.TakeHit(transform.position);
         }
-
-
     }
-
-
 }
