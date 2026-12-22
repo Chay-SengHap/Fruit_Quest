@@ -281,6 +281,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 939fa9f67b1b4f299bc53747132d633f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement.GameManager
+  damageCooldown: 1
+  nextSceneName: 
+  menuSceneName: MainMenu
 --- !u!4 &108030768
 Transform:
   m_ObjectHideFlags: 0
