@@ -1,0 +1,349 @@
+[1mdiff --git a/Assets/Scenes/SampleScene.unity b/Assets/Scenes/SampleScene.unity[m
+[1mindex 7fb3ea3..0ff3e85 100644[m
+[1m--- a/Assets/Scenes/SampleScene.unity[m
+[1m+++ b/Assets/Scenes/SampleScene.unity[m
+[36m@@ -474,6 +474,189 @@[m [mCanvasRenderer:[m
+   m_PrefabAsset: {fileID: 0}[m
+   m_GameObject: {fileID: 91089644}[m
+   m_CullTransparentMesh: 1[m
+[32m+[m[32m--- !u!1 &370733757[m
+[32m+[m[32mGameObject:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  serializedVersion: 6[m
+[32m+[m[32m  m_Component:[m
+[32m+[m[32m  - component: {fileID: 370733759}[m
+[32m+[m[32m  - component: {fileID: 370733758}[m
+[32m+[m[32m  m_Layer: 0[m
+[32m+[m[32m  m_Name: SFX[m
+[32m+[m[32m  m_TagString: Untagged[m
+[32m+[m[32m  m_Icon: {fileID: 0}[m
+[32m+[m[32m  m_NavMeshLayer: 0[m
+[32m+[m[32m  m_StaticEditorFlags: 0[m
+[32m+[m[32m  m_IsActive: 1[m
+[32m+[m[32m--- !u!82 &370733758[m
+[32m+[m[32mAudioSource:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 370733757}[m
+[32m+[m[32m  m_Enabled: 1[m
+[32m+[m[32m  serializedVersion: 4[m
+[32m+[m[32m  OutputAudioMixerGroup: {fileID: 0}[m
+[32m+[m[32m  m_audioClip: {fileID: 0}[m
+[32m+[m[32m  m_Resource: {fileID: 0}[m
+[32m+[m[32m  m_PlayOnAwake: 1[m
+[32m+[m[32m  m_Volume: 1[m
+[32m+[m[32m  m_Pitch: 1[m
+[32m+[m[32m  Loop: 0[m
+[32m+[m[32m  Mute: 0[m
+[32m+[m[32m  Spatialize: 0[m
+[32m+[m[32m  SpatializePostEffects: 0[m
+[32m+[m[32m  Priority: 128[m
+[32m+[m[32m  DopplerLevel: 1[m
+[32m+[m[32m  MinDistance: 1[m
+[32m+[m[32m  MaxDistance: 500[m
+[32m+[m[32m  Pan2D: 0[m
+[32m+[m[32m  rolloffMode: 0[m
+[32m+[m[32m  BypassEffects: 0[m
+[32m+[m[32m  BypassListenerEffects: 0[m
+[32m+[m[32m  BypassReverbZones: 0[m
+[32m+[m[32m  rolloffCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 1[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 1[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  panLevelCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  spreadCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  reverbZoneMixCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 1[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m--- !u!4 &370733759[m
+[32m+[m[32mTransform:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 370733757}[m
+[32m+[m[32m  serializedVersion: 2[m
+[32m+[m[32m  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}[m
+[32m+[m[32m  m_LocalPosition: {x: 0, y: 0, z: 0}[m
+[32m+[m[32m  m_LocalScale: {x: 1, y: 1, z: 1}[m
+[32m+[m[32m  m_ConstrainProportionsScale: 0[m
+[32m+[m[32m  m_Children: [][m
+[32m+[m[32m  m_Father: {fileID: 404065046}[m
+[32m+[m[32m  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}[m
+[32m+[m[32m--- !u!1 &404065044[m
+[32m+[m[32mGameObject:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  serializedVersion: 6[m
+[32m+[m[32m  m_Component:[m
+[32m+[m[32m  - component: {fileID: 404065046}[m
+[32m+[m[32m  - component: {fileID: 404065045}[m
+[32m+[m[32m  m_Layer: 0[m
+[32m+[m[32m  m_Name: audio[m
+[32m+[m[32m  m_TagString: Untagged[m
+[32m+[m[32m  m_Icon: {fileID: 0}[m
+[32m+[m[32m  m_NavMeshLayer: 0[m
+[32m+[m[32m  m_StaticEditorFlags: 0[m
+[32m+[m[32m  m_IsActive: 1[m
+[32m+[m[32m--- !u!114 &404065045[m
+[32m+[m[32mMonoBehaviour:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 404065044}[m
+[32m+[m[32m  m_Enabled: 1[m
+[32m+[m[32m  m_EditorHideFlags: 0[m
+[32m+[m[32m  m_Script: {fileID: 11500000, guid: ee470b6233b1dce47a8a8d1e8985ed2c, type: 3}[m
+[32m+[m[32m  m_Name:[m[41m [m
+[32m+[m[32m  m_EditorClassIdentifier: '::'[m
+[32m+[m[32m  musicSource: {fileID: 1454587027}[m
+[32m+[m[32m  SFXSource: {fileID: 370733758}[m
+[32m+[m[32m  background: {fileID: 8300000, guid: a5629d81935f367478cb8d152c02e064, type: 3}[m
+[32m+[m[32m  jump: {fileID: 8300000, guid: 5744d8ec900dbcd44a20437e4d9e40ec, type: 3}[m
+[32m+[m[32m  win: {fileID: 8300000, guid: 37638843d0929274ab348ec945d1f453, type: 3}[m
+[32m+[m[32m  lose: {fileID: 8300000, guid: 5d45a4bb3e2657749a3d62c806d22413, type: 3}[m
+[32m+[m[32m  collectApple: {fileID: 8300000, guid: e47386ee2aaca984c91f59924afa331f, type: 3}[m
+[32m+[m[32m  respawn: {fileID: 0}[m
+[32m+[m[32m--- !u!4 &404065046[m
+[32m+[m[32mTransform:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 404065044}[m
+[32m+[m[32m  serializedVersion: 2[m
+[32m+[m[32m  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}[m
+[32m+[m[32m  m_LocalPosition: {x: 329.00934, y: 142.62149, z: 0}[m
+[32m+[m[32m  m_LocalScale: {x: 1, y: 1, z: 1}[m
+[32m+[m[32m  m_ConstrainProportionsScale: 0[m
+[32m+[m[32m  m_Children:[m
+[32m+[m[32m  - {fileID: 1454587028}[m
+[32m+[m[32m  - {fileID: 370733759}[m
+[32m+[m[32m  m_Father: {fileID: 0}[m
+[32m+[m[32m  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}[m
+ --- !u!1 &528977340[m
+ GameObject:[m
+   m_ObjectHideFlags: 0[m
+[36m@@ -1060,6 +1243,135 @@[m [mTransform:[m
+   m_CorrespondingSourceObject: {fileID: 5462158643550386963, guid: 822914914b94a19409ad47b3b9331e05, type: 3}[m
+   m_PrefabInstance: {fileID: 6624943389473165627}[m
+   m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m--- !u!1 &1454587026[m
+[32m+[m[32mGameObject:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  serializedVersion: 6[m
+[32m+[m[32m  m_Component:[m
+[32m+[m[32m  - component: {fileID: 1454587028}[m
+[32m+[m[32m  - component: {fileID: 1454587027}[m
+[32m+[m[32m  m_Layer: 0[m
+[32m+[m[32m  m_Name: music[m
+[32m+[m[32m  m_TagString: Untagged[m
+[32m+[m[32m  m_Icon: {fileID: 0}[m
+[32m+[m[32m  m_NavMeshLayer: 0[m
+[32m+[m[32m  m_StaticEditorFlags: 0[m
+[32m+[m[32m  m_IsActive: 1[m
+[32m+[m[32m--- !u!82 &1454587027[m
+[32m+[m[32mAudioSource:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 1454587026}[m
+[32m+[m[32m  m_Enabled: 1[m
+[32m+[m[32m  serializedVersion: 4[m
+[32m+[m[32m  OutputAudioMixerGroup: {fileID: 0}[m
+[32m+[m[32m  m_audioClip: {fileID: 0}[m
+[32m+[m[32m  m_Resource: {fileID: 0}[m
+[32m+[m[32m  m_PlayOnAwake: 1[m
+[32m+[m[32m  m_Volume: 1[m
+[32m+[m[32m  m_Pitch: 1[m
+[32m+[m[32m  Loop: 0[m
+[32m+[m[32m  Mute: 0[m
+[32m+[m[32m  Spatialize: 0[m
+[32m+[m[32m  SpatializePostEffects: 0[m
+[32m+[m[32m  Priority: 128[m
+[32m+[m[32m  DopplerLevel: 1[m
+[32m+[m[32m  MinDistance: 1[m
+[32m+[m[32m  MaxDistance: 500[m
+[32m+[m[32m  Pan2D: 0[m
+[32m+[m[32m  rolloffMode: 0[m
+[32m+[m[32m  BypassEffects: 0[m
+[32m+[m[32m  BypassListenerEffects: 0[m
+[32m+[m[32m  BypassReverbZones: 0[m
+[32m+[m[32m  rolloffCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 1[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 1[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  panLevelCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  spreadCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 0[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m  reverbZoneMixCustomCurve:[m
+[32m+[m[32m    serializedVersion: 2[m
+[32m+[m[32m    m_Curve:[m
+[32m+[m[32m    - serializedVersion: 3[m
+[32m+[m[32m      time: 0[m
+[32m+[m[32m      value: 1[m
+[32m+[m[32m      inSlope: 0[m
+[32m+[m[32m      outSlope: 0[m
+[32m+[m[32m      tangentMode: 0[m
+[32m+[m[32m      weightedMode: 0[m
+[32m+[m[32m      inWeight: 0.33333334[m
+[32m+[m[32m      outWeight: 0.33333334[m
+[32m+[m[32m    m_PreInfinity: 2[m
+[32m+[m[32m    m_PostInfinity: 2[m
+[32m+[m[32m    m_RotationOrder: 4[m
+[32m+[m[32m--- !u!4 &1454587028[m
+[32m+[m[32mTransform:[m
+[32m+[m[32m  m_ObjectHideFlags: 0[m
+[32m+[m[32m  m_CorrespondingSourceObject: {fileID: 0}[m
+[32m+[m[32m  m_PrefabInstance: {fileID: 0}[m
+[32m+[m[32m  m_PrefabAsset: {fileID: 0}[m
+[32m+[m[32m  m_GameObject: {fileID: 1454587026}[m
+[32m+[m[32m  serializedVersion: 2[m
+[32m+[m[32m  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}[m
+[32m+[m[32m  m_LocalPosition: {x: 0, y: 0, z: 0}[m
+[32m+[m[32m  m_LocalScale: {x: 1, y: 1, z: 1}[m
+[32m+[m[32m  m_ConstrainProportionsScale: 0[m
+[32m+[m[32m  m_Children: [][m
+[32m+[m[32m  m_Father: {fileID: 404065046}[m
+[32m+[m[32m  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}[m
+ --- !u!1 &1823854420[m
+ GameObject:[m
+   m_ObjectHideFlags: 0[m
+[36m@@ -19063,11 +19375,11 @@[m [mPrefabInstance:[m
+       objectReference: {fileID: 33773309}[m
+     - target: {fileID: 3510214704032339031, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}[m
+       propertyPath: m_LocalPosition.x[m
+[31m-      value: -11.78946[m
+[32m+[m[32m      value: -11.438508[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 3510214704032339031, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}[m
+       propertyPath: m_LocalPosition.y[m
+[31m-      value: -3.03063[m
+[32m+[m[32m      value: -3.03053[m
+       objectReference: {fileID: 0}[m
+     - target: {fileID: 7788322716349360420, guid: a5d2c63913af0b14283f0248c47ccdbb, type: 3}[m
+       propertyPath: m_LocalPosition.x[m
+[36m@@ -19129,3 +19441,4 @@[m [mSceneRoots:[m
+   - {fileID: 33773310}[m
+   - {fileID: 564184463}[m
+   - {fileID: 2137288459}[m
+[32m+[m[32m  - {fileID: 404065046}[m

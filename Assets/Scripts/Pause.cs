@@ -10,6 +10,7 @@ public class Pause : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            Debug.Log("Escape Pressed");
             container.SetActive(true);
             Time.timeScale = 0;
         } 
@@ -23,6 +24,6 @@ public class Pause : MonoBehaviour
 
     public void MainMenuButton()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene('0');
+        UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
 }
