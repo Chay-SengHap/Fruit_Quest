@@ -324,7 +324,7 @@ public class PlayerController : MonoBehaviour
     public void TakeHit(Vector2 trapPosition)
     {
         if (isInvincible) return;
-
+        GameManagement.GameManager.Instance?.TakeDamage();
         StartCoroutine(KnockbackRoutine(trapPosition));
     }
 
