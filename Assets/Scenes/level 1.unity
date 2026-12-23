@@ -541,53 +541,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6301443170879038930, guid: 8132d8551eb451b4c8218e4bcea4a5bf, type: 3}
   m_PrefabInstance: {fileID: 217245128}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &108030766
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 108030768}
-  - component: {fileID: 108030767}
-  m_Layer: 0
-  m_Name: GameManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &108030767
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 108030766}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 939fa9f67b1b4f299bc53747132d633f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManagement.GameManager
-  damageCooldown: 1
-  nextSceneName: level 2
-  menuSceneName: MainMenu_Hab
---- !u!4 &108030768
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 108030766}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -32.84781, y: -9.25736, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &117556955 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6301443170879038930, guid: 8132d8551eb451b4c8218e4bcea4a5bf, type: 3}
@@ -628,7 +581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagement.GameManager
   damageCooldown: 1
-  nextSceneName: 
+  nextSceneName: level 2
   menuSceneName: MainMenu_Hab
 --- !u!4 &196627168
 Transform:
@@ -2057,6 +2010,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 324180077998944230, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -263
+      objectReference: {fileID: 0}
     - target: {fileID: 1276394643848378469, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2137,6 +2094,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2229537731858067213, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -113
+      objectReference: {fileID: 0}
     - target: {fileID: 3954316305150120927, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2160,6 +2121,10 @@ PrefabInstance:
     - target: {fileID: 4061199012446075013, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5026930535542621634, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5049683821201938103, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2197,6 +2162,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnNextLevelClicked
       objectReference: {fileID: 0}
+    - target: {fileID: 8980220892825537360, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 482.775
+      objectReference: {fileID: 0}
+    - target: {fileID: 8980220892825537360, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -187.52277
+      objectReference: {fileID: 0}
     - target: {fileID: 9034551120419385847, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
       propertyPath: bgMusic
       value: 
@@ -2206,7 +2179,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1333222587}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5414497651646706871, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e346891db21fdf84ab63dde32ba33349, type: 3}
@@ -53174,7 +53148,6 @@ SceneRoots:
   - {fileID: 12811161}
   - {fileID: 2059981152}
   - {fileID: 528977342}
-  - {fileID: 108030768}
   - {fileID: 305311985}
   - {fileID: 1068440160}
   - {fileID: 698753305}
