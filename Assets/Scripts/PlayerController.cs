@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private float groundCheckRadius = .2f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private LayerMask platformLayer;
 
 
     [Header("Better Jump")]
@@ -127,9 +128,9 @@ public class PlayerController : MonoBehaviour
         Move();
         HandleBetterFall();
         if (isWallSliding && rigidbody.linearVelocity.y < -wallSlideSpeed)
-    {
-        rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, -wallSlideSpeed);
-    }
+        {
+            rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, -wallSlideSpeed);
+        }
     }
 
     private void Move()
@@ -150,7 +151,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
-    
+
 
 
 
@@ -172,45 +173,45 @@ public class PlayerController : MonoBehaviour
 
         if (isKnockedBack) return;
 
-            // Wall jump first!
-            if (isWallSliding)
+        // Wall jump first!
+        if (isWallSliding)
+        {
+            if (touchingRightWall)
             {
-                if (touchingRightWall)
-                {
-                    rigidbody.linearVelocity = new Vector2(-wallJumpForceX, wallJumpForceY);
-                }
-                else if (touchingLeftWall)
-                {
-                    rigidbody.linearVelocity = new Vector2(wallJumpForceX, wallJumpForceY);
-                }
-
-                wallJumpTimer = wallJumpTime;
-                isWallSliding = false;
-                remainingJump = amountOfJump;
-
-                if (jumpSound != null && audioSource != null)
-                {
-                    audioSource.PlayOneShot(jumpSound);
-                }
-                return;
+                rigidbody.linearVelocity = new Vector2(-wallJumpForceX, wallJumpForceY);
+            }
+            else if (touchingLeftWall)
+            {
+                rigidbody.linearVelocity = new Vector2(wallJumpForceX, wallJumpForceY);
             }
 
-            // Normal jump & double jump
-            if (remainingJump > 0)
+            wallJumpTimer = wallJumpTime;
+            isWallSliding = false;
+            remainingJump = amountOfJump;
+
+            if (jumpSound != null && audioSource != null)
             {
-                if (!isGrounded)
-                {
-                    playerAnimator.SetTrigger("doubleJump");
-                }
-
-                if (jumpSound != null && audioSource != null)
-                {
-                    audioSource.PlayOneShot(jumpSound);
-                }
-
-                rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, jumpForce);
-                remainingJump -= 1;
+                audioSource.PlayOneShot(jumpSound);
             }
+            return;
+        }
+
+        // Normal jump & double jump
+        if (remainingJump > 0)
+        {
+            if (!isGrounded)
+            {
+                playerAnimator.SetTrigger("doubleJump");
+            }
+
+            if (jumpSound != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(jumpSound);
+            }
+
+            rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, jumpForce);
+            remainingJump -= 1;
+        }
     }
 
 
@@ -240,35 +241,35 @@ public class PlayerController : MonoBehaviour
 
         // Draws an invisible circle at the player's feet (groundCheck.position) with size (groundCheckRadius).                                                                      
         // Returns true if that circle touches any collider on the groundLayer, otherwise false.
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer | platformLayer);
 
     }
 
 
     private void CheckWall()
-{
-   
-
-    if (wallJumpTimer > 0)
     {
-        wallJumpTimer -= Time.deltaTime;
+
+
+        if (wallJumpTimer > 0)
+        {
+            wallJumpTimer -= Time.deltaTime;
+        }
+
+        if (leftWallCheck == null || rightWallCheck == null)
+        {
+            touchingLeftWall = false;
+            touchingRightWall = false;
+            isWallSliding = false;
+            return;
+        }
+
+        touchingLeftWall = Physics2D.OverlapCircle(leftWallCheck.position, wallCheckRadius, groundLayer);
+        touchingRightWall = Physics2D.OverlapCircle(rightWallCheck.position, wallCheckRadius, groundLayer);
+
+        bool touchingAnyWall = touchingLeftWall || touchingRightWall;
+        isWallSliding = !isGrounded && touchingAnyWall && rigidbody.linearVelocity.y < 0;
+
     }
-
-    if (leftWallCheck == null || rightWallCheck == null)
-    {
-        touchingLeftWall = false;
-        touchingRightWall = false;
-        isWallSliding = false;
-        return;
-    }
-
-    touchingLeftWall = Physics2D.OverlapCircle(leftWallCheck.position, wallCheckRadius, groundLayer);
-    touchingRightWall = Physics2D.OverlapCircle(rightWallCheck.position, wallCheckRadius, groundLayer);
-
-    bool touchingAnyWall = touchingLeftWall || touchingRightWall;
-    isWallSliding = !isGrounded && touchingAnyWall && rigidbody.linearVelocity.y < 0;
-
-}
 
 
 
