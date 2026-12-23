@@ -176,6 +176,12 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  platformLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  bottomLineOffset: 0.08
+  bottomLineHeight: 0.05
+  bottomLineInset: 0.05
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
   amountOfJump: 1
@@ -227,7 +233,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0008533001, y: -0.028183669}
+  m_Offset: {x: -0.0008533001, y: -0.044189632}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -237,7 +243,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3918743, y: 1.5137122}
+  m_Size: {x: 1.3918743, y: 1.545724}
   m_EdgeRadius: 0
 --- !u!95 &3227021307783768218
 Animator:

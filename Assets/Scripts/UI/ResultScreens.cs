@@ -57,7 +57,7 @@ namespace UI
 
         public void ShowVictory()
         {
-                if (victoryScreen != null) victoryScreen.SetActive(true);
+            if (victoryScreen != null) victoryScreen.SetActive(true);
 
             if (bgMusic != null) bgMusic.Stop();
 
@@ -79,7 +79,10 @@ namespace UI
             GameManager.Instance?.GoToMenu();
         }
 
-
+        public void OnNextLevelClicked()
+        {
+            GameManager.Instance?.LoadNextLevel();
+        }
 
 
 

@@ -11,7 +11,7 @@ namespace GameManagement
         [SerializeField] private string menuSceneName = "MainMenu";
         private float nextDamageTime = 0f;
         private bool levelEnded = false;
-        
+
         // Instance: The reference to our shared GameManager.
         public static GameManager Instance { get; private set; }
 
@@ -19,7 +19,7 @@ namespace GameManagement
         public event Action<int> OnLivesChanged;
         public event Action OnGameOver;
         public event Action OnVictory;
-        
+
 
         // Initial states
         private static int _score = 0;
@@ -28,8 +28,8 @@ namespace GameManagement
 
         public int Score => _score;
         public int Lives => _lives;
-        
-        
+
+
         // Awake method
         private void Awake()
         {
@@ -53,10 +53,10 @@ namespace GameManagement
         public void AddScore(int points)
         {
             _score += points;
-            
+
             // Notify all subscribers and sent them an updated score
             OnScoreChanged?.Invoke(Score);
-            
+
             Debug.Log($"Score: {Score}");
         }
 
@@ -68,12 +68,12 @@ namespace GameManagement
 
             // Start the cooldown so one hit costs only one life
             nextDamageTime = Time.time + damageCooldown;
-            
+
             _lives--;
 
             // Notify all subscribers and sent them an updated lives
             OnLivesChanged?.Invoke(Lives);
-            
+
             if (Lives <= 0)
             {
                 levelEnded = true;       // remember the level is over
@@ -93,7 +93,7 @@ namespace GameManagement
             _lives = 3;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
-        
+
         [ContextMenu("Test Victory")]
         public void CompleteLevel()
         {
@@ -102,16 +102,16 @@ namespace GameManagement
 
             if (!string.IsNullOrEmpty(nextSceneName))
             {
-                _levelStartScore = _score; 
+                _levelStartScore = _score;
                 SceneManager.LoadScene(nextSceneName);
                 return;
             }
-            
+
             Time.timeScale = 0f;
             Debug.Log("Uraaaaaaaaaaaaaaaaaaaaa");
             OnVictory?.Invoke();
         }
-        
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void StartNewRun()
         {
@@ -120,12 +120,41 @@ namespace GameManagement
             _levelStartScore = 0;
             Time.timeScale = 1f;
         }
-        
+
         [ContextMenu("Test Go To Menu")]
         public void GoToMenu()
         {
             StartNewRun();   // reset score and lives
             SceneManager.LoadScene(menuSceneName);
         }
+
+
+
+
+
+        public void LoadNextLevel()
+        {
+            Time.timeScale = 1f;
+            _levelStartScore = _score;
+
+            if (!string.IsNullOrEmpty(nextSceneName))
+            {
+                SceneManager.LoadScene(nextSceneName);
+                return;
+            }
+
+            int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
+            if (nextIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(nextIndex);
+            }
+            else
+            {
+                GoToMenu();
+            }
+        }
     }
+
+
+
 }
