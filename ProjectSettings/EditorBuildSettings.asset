@@ -12,14 +12,17 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu_Hab.unity
     guid: c26df937af362314ba03ec8fa9abf48d
   - enabled: 1
+    path: Assets/Scenes/level 1.unity
+    guid: 1e554fec8752928468f1d31d3fe3bf44
+  - enabled: 1
+    path: Assets/Scenes/level 2.unity
+    guid: 88a38dbf69581bd4e9e1651a18e151d0
+  - enabled: 0
     path: Assets/Scenes/Hab Testing Scene.unity
     guid: 2237e134fb216f042902eef179234a6d
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
-    path: Assets/Scenes/level 1.unity
-    guid: 1e554fec8752928468f1d31d3fe3bf44
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
