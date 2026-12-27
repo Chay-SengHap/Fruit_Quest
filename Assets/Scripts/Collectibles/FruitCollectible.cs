@@ -45,7 +45,7 @@ namespace Collectibles
             // Alert animator that fruit is collected
             animator.SetTrigger("Collect");
 
-            GameManager.Instance.AddScore(points);
+            GameManager.Instance.CollectFruit(points);
 
         }
 
