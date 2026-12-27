@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
-
+using Collectibles;
 namespace GameManagement
 {
     public class GameManager : MonoBehaviour
@@ -9,6 +9,10 @@ namespace GameManagement
         [SerializeField] private float damageCooldown = 1f;
         [SerializeField] private string nextSceneName;
         [SerializeField] private string menuSceneName = "MainMenu";
+
+        [SerializeField] private int requiredFruits;
+        private int collectedFruits = 0;
+
         private float nextDamageTime = 0f;
         private bool levelEnded = false;
 
@@ -17,6 +21,9 @@ namespace GameManagement
 
         public event Action<int> OnScoreChanged;
         public event Action<int> OnLivesChanged;
+
+        public event Action<int> OnFruitCollectedChanged;
+
         public event Action OnGameOver;
         public event Action OnVictory;
 
@@ -30,6 +37,11 @@ namespace GameManagement
         public int Lives => _lives;
 
 
+        public int CollectedFruits => collectedFruits; // Add this
+        public int RequiredFruits => requiredFruits;   // Add this
+
+
+
         // Awake method
         private void Awake()
         {
@@ -39,8 +51,18 @@ namespace GameManagement
                 return;
             }
 
+
             Instance = this;
             Time.timeScale = 1f;
+
+
+            // Count all active fruits in the level
+            requiredFruits = FindObjectsByType<FruitCollectible>(
+                FindObjectsSortMode.None
+            ).Length;
+
+
+
         }
 
         [ContextMenu("Test Damage")]
@@ -98,6 +120,20 @@ namespace GameManagement
         public void CompleteLevel()
         {
             if (levelEnded) return;
+
+
+            // Check if enough fruits have been collected
+            if (collectedFruits < requiredFruits)
+            {
+                int remaining = requiredFruits - collectedFruits;
+
+                Debug.Log($"Collect {remaining} more fruits!");
+
+                return;
+            }
+
+
+
             levelEnded = true;
 
             if (!string.IsNullOrEmpty(nextSceneName))
@@ -153,6 +189,20 @@ namespace GameManagement
                 GoToMenu();
             }
         }
+
+        public void CollectFruit(int points)
+        {
+            collectedFruits++;
+
+            AddScore(points);
+
+            OnFruitCollectedChanged?.Invoke(CollectedFruits);
+
+            Debug.Log($"Fruits: {collectedFruits}/{requiredFruits}");
+        }
+
+
+
     }
 
 
